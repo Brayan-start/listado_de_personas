@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3>Editar Persona</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" value="{{ persona.nombre }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Teléfono</label>
+        <input type="text" name="telefono" class="form-control" value="{{ persona.telefono }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Fecha de Nacimiento</label>
+        <input type="date" name="fecha_nac" class="form-control" value="{{ persona.fecha_nac }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Actualizar</button>
+    <a href="/" class="btn btn-secondary">Cancelar</a>
+</form>
+
+{% endblock %}

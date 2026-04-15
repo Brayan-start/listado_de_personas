@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h3 class="mb-3">Listado de personas</h3>
+
+<a href="{{ url_for('create') }}" class="btn btn-success mb-3">Nuevo registro</a>
+
+<table class="table">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Telefono</th>
+            <th>Fecha Nac</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for persona in personas %}
+        <tr>
+            <td>{{ persona.id }}</td>
+            <td>{{ persona.nombre }}</td>
+            <td>{{ persona.telefono }}</td>
+            <td>{{ persona.fecha_nac }}</td>
+            <td>
+                <a href="{{ url_for('edit', id=persona.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('delete', id=persona.id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
